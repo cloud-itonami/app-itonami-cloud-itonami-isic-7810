@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7810
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityemploymentagency.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7810")
+  (:iri-base "https://itonami.cloud/ns/community-employment-agency#")
+
+  (class :community-employment-agency/CandidateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/givenName :community-employment-agency/familyName :community-employment-agency/intakeTimestamp :community-employment-agency/workAuthorizationStatus :community-employment-agency/yearsOfExperience :community-employment-agency/activeFlag])
+    (:invariant "Every candidate record must have a non-null intakeTimestamp and workAuthorizationStatus before entering the matching phase.")
+    (:meaning "Intake form specification for registering new candidates into the agency pipeline"))
+
+  (class :community-employment-agency/PlacementAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/agreementCode :community-employment-agency/startTimestamp :community-employment-agency/endTimestamp :community-employment-agency/hourlyRate :community-employment-agency/complianceVerified])
+    (:invariant "A placement cannot be finalized unless all associated RegulatoryAssessment records have passedFlag=true.")
+    (:meaning "Structured form for per-jurisdiction regulatory assessment execution"))
+
+  (class :community-employment-agency/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/jurisdictionCode :community-employment-agency/assessmentTimestamp :community-employment-agency/riskScore :community-employment-agency/passedFlag :community-employment-agency/findingsSummary])
+    (:invariant "A match proposal must reference exactly one CandidateRecord and one EmployerOrganization; matchScore must be in [0.0, 1.0].")
+    (:meaning "Form specification for generating and reviewing candidate-to-employer match proposals"))
+
+  (class :community-employment-agency/EmployerOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/organizationName :community-employment-agency/sectorCode :community-employment-agency/registrationTimestamp :community-employment-agency/activeOpenings :community-employment-agency/verifiedFlag])
+    (:invariant "startTimestamp must be before endTimestamp (if endTimestamp is set), and hourlyRate must be positive.")
+    (:meaning "Form specification for formalizing a placement between a candidate and employer"))
+
+  (class :community-employment-agency/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/policyName :community-employment-agency/policyCategory :community-employment-agency/enforcementTimestamp :community-employment-agency/severityLevel :community-employment-agency/activeFlag])
+    (:invariant "An employer cannot receive placements unless verifiedFlag=true and sectorCode is a valid ISIC code.")
+    (:meaning "Form specification for vetting and registering new employer organizations"))
+
+  (class :community-employment-agency/MatchProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-employment-agency/DomainGovernedArtifact])
+    (:primary-key :community-employment-agency/entityId)
+    (:required [:community-employment-agency/entityId :community-employment-agency/matchScore :community-employment-agency/proposedTimestamp :community-employment-agency/acceptedFlag :community-employment-agency/rationale :community-employment-agency/geographicProximity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An algorithmic or human-generated proposal linking a candidate to an employer opening based on skills, geography, and regulatory fit."))
+
+  (relation :community-employment-agency/candidateIntakeRecord
+    (:from :community-employment-agency/CandidateRecord)
+    (:to :community-employment-agency/RegulatoryAssessment)
+    (:foreign-key :community-employment-agency/entityId))
+
+  (relation :community-employment-agency/placementCandidateLink
+    (:from :community-employment-agency/PlacementAgreement)
+    (:to :community-employment-agency/CandidateRecord)
+    (:foreign-key :community-employment-agency/entityId))
+
+  (relation :community-employment-agency/placementEmployerLink
+    (:from :community-employment-agency/PlacementAgreement)
+    (:to :community-employment-agency/EmployerOrganization)
+    (:foreign-key :community-employment-agency/entityId))
+
+  (relation :community-employment-agency/matchProposalCandidateLink
+    (:from :community-employment-agency/MatchProposal)
+    (:to :community-employment-agency/CandidateRecord)
+    (:foreign-key :community-employment-agency/entityId))
+
+  (relation :community-employment-agency/matchProposalEmployerLink
+    (:from :community-employment-agency/MatchProposal)
+    (:to :community-employment-agency/EmployerOrganization)
+    (:foreign-key :community-employment-agency/entityId))
+
+  (action :community-employment-agency/register-candidate-intake
+    (:target :community-employment-agency/CandidateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new candidate record from the intake form, triggering initial regulatory assessment scheduling."))
+
+  (action :community-employment-agency/run-regulatory-assessment
+    (:target :community-employment-agency/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the governor domain checks for a candidate against a specific jurisdiction's anti-discrimination and work-authorization rules."))
+
+  (action :community-employment-agency/propose-candidate-match
+    (:target :community-employment-agency/MatchProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a match proposal linking a candidate to an employer opening based on skills, experience, and geographic proximity."))
+
+  (action :community-employment-agency/finalize-placement-agreement
+    (:target :community-employment-agency/PlacementAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Converts an accepted match proposal into a formal placement agreement between a candidate and employer organization."))
+
+  (action :community-employment-agency/enforce-governor-policy
+    (:target :community-employment-agency/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies or updates a governance policy rule across all active placements and candidate records."))
+
+)
