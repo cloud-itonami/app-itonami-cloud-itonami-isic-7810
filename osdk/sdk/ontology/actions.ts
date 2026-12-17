@@ -1,5 +1,3 @@
-export { enforceGovernorPolicy } from './actions/enforceGovernorPolicy.js';
-export { finalizePlacementAgreement } from './actions/finalizePlacementAgreement.js';
-export { proposeCandidateMatch } from './actions/proposeCandidateMatch.js';
-export { registerCandidateIntake } from './actions/registerCandidateIntake.js';
-export { runRegulatoryAssessment } from './actions/runRegulatoryAssessment.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

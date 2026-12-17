@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PlacementAgreement } from './PlacementAgreement.js';
-import type { MatchProposal } from './MatchProposal.js';
+import type { Isic7810SchemeEntry } from './Isic7810SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmployerOrganization {
+export namespace Isic7810Receipt {
   export type PropertyKeys =
-    | 'activeOpenings'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'organizationName'
-    | 'registrationTimestamp'
-    | 'sectorCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedFlag';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly hostEmployer: $SingleLinkAccessor<PlacementAgreement>;
-    readonly targetEmployer: $SingleLinkAccessor<MatchProposal>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7810SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveOpenings'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeOpenings: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace EmployerOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,21 +70,39 @@ export namespace EmployerOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'OrganizationName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly organizationName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SectorCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sectorCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,41 +118,41 @@ export namespace EmployerOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedFlag'
+     *   display name: 'VerifiedAt'
      */
-    readonly verifiedFlag: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmployerOrganization, EmployerOrganization.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7810Receipt, Isic7810Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmployerOrganization.Props = keyof EmployerOrganization.Props,
-  > = $Osdk.Instance<EmployerOrganization, OPTIONS, K>;
+    K extends keyof Isic7810Receipt.Props = keyof Isic7810Receipt.Props,
+  > = $Osdk.Instance<Isic7810Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmployerOrganization.Props = keyof EmployerOrganization.Props,
+    K extends keyof Isic7810Receipt.Props = keyof Isic7810Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmployerOrganization extends $ObjectTypeDefinition {
+export interface Isic7810Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmployerOrganization';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7810Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmployerOrganization.ObjectSet;
-    props: EmployerOrganization.Props;
-    linksType: EmployerOrganization.Links;
-    strictProps: EmployerOrganization.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EmployerOrganization';
-    description: 'A host employer or workforce program that receives candidate placements from the agency.';
-    displayName: 'Employer Organization';
+    objectSet: Isic7810Receipt.ObjectSet;
+    props: Isic7810Receipt.Props;
+    linksType: Isic7810Receipt.Links;
+    strictProps: Isic7810Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7810Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7810.';
+    displayName: 'ISIC-7810 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface EmployerOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostEmployer: $ObjectMetadata.Link<PlacementAgreement, false>;
-      targetEmployer: $ObjectMetadata.Link<MatchProposal, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7810SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveOpenings'
+       *   display name: 'CanonicalTargetId'
        */
-      activeOpenings: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface EmployerOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,21 +205,39 @@ export interface EmployerOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OrganizationName'
+       *   display name: 'OntologyVerificationState'
        */
-      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'ReceiptId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,25 +253,25 @@ export interface EmployerOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedFlag'
+       *   display name: 'VerifiedAt'
        */
-      verifiedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EmployerOrganization';
+    rid: 'ri.Isic7810Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmployerOrganization = {
+export const Isic7810Receipt = {
   type: 'object',
-  apiName: 'EmployerOrganization',
+  apiName: 'Isic7810Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmployerOrganization',
+    rid: 'ri.Isic7810Receipt',
   },
-} satisfies EmployerOrganization & { internalDoNotUseMetadata: { rid: string } } as EmployerOrganization;
+} satisfies Isic7810Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7810Receipt;
