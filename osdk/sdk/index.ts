@@ -1,22 +1,16 @@
-export {
-  enforceGovernorPolicy,
-  finalizePlacementAgreement,
-  proposeCandidateMatch,
-  registerCandidateIntake,
-  runRegulatoryAssessment,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CandidateRecord,
-  EmployerOrganization,
-  GovernorPolicy,
-  MatchProposal,
-  PlacementAgreement,
-  RegulatoryAssessment,
+  RepositoryAnchor,
+  Isic7810ConceptNode,
+  Isic7810CrosswalkEdge,
+  Isic7810Receipt,
+  Isic7810SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
