@@ -12,10 +12,8 @@ name: CI
 # Separate from regenerate.yml (nightly freshness-regeneration) -- this
 # is the lint+test gate on push/PR that repo previously lacked.
 
+# Manual only: the checks run from .awai/ci.json on the Awai VM plane (AWAI-4466).
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
